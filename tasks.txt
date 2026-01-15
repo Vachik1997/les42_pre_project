@@ -1,0 +1,204 @@
+https://vimeo.com/1030011069/b30b7deb63
+=== npm ===
+1. npm i redux react-redux redux-thunk react-router-dom react-icons 
+
+=== store ===
+2. Создать store (+thunk), подключить store к App
+18.00
+
+=== Routing ===
+3. Создать MainPage (/), CategoriesPage (/categories),
+AllProductsPage (/all_products), ProductsByCategoryPage 
+(/products/:category_name), SingleProductPage (/products/:product_id),
+CartPage(/cart), NotFoundPage (*), FavoritePage (/favorite)
+4. Создать Header (Logo + NavMenu). В NavMenu указать
+ссылки на MainPage, CategoriesPage, AllProductsPage, CartPage
+
+=== CategoriesPage ===
+5. Создать categoriesReducer (изначальное 
+состояние []), добавить в rootReducer под 
+ключом categories
+6. Создать loadAllCategoriesAction, прописать
+логику в categoriesReducer
+1.12
+7. Создать функцию getAllCategories,
+которая отправляет запрос по ссылке
+https://fakestoreapi.com/products/categories
+и записывает полученные данные в состояние в 
+categoriesReducer
+1.20
+8. Создать CategoriesContainer и CategoryCard
+9. В CategoriesContainer обратиться к 
+состоянию из categoriesReducer и на его 
+основе отрисовать CategoryCard
+1.36
+
+=== ProductsByCategoryPage === 
+10. При клике на карточку (CategoryCard) 
+перенаправлять на соответствующий роут 
+'/products/:category_name'
+1.56
+11. Написать функцию getProductsByCategory, которая
+принимает название категории в качестве аргумента, 
+отправляет запрос по
+https://fakestoreapi.com/products/category/CATEGORY_NAME
+и выводит полученные в консоль.
+12. Вызвать getProductsByCategory на 
+ProductsByCategoryPage
+13. Создать ProductsByCategoryReducer ([]), 
+добавить в rootReducer
+14. Создать loadProductsByCategoryAction, прописать
+логику в ProductsByCategoryReducer
+15. Вызвать loadProductsByCategoryAction через 
+dispatch в getProductsByCategory
+2.31 
+16. ProductsContainer и ProductCard
+17. ProductsContainer -> ProductsByCategoryPage
+18. В ProductsByCategoryPage достать
+productsByCategoryState (useSelector) и через пропс 
+products закинуть в ProductsContainer
+19. В ProductsContainer отрисовать ProductCard на основе
+состояния productsByCategoryState
+2.47 
+
+https://vimeo.com/1030738731/23049642fb
+
+20. Пока грузятся продукты новой категории
+выводить сообщение <p>Products are loading</p>
+53.0
+
+=== AllProductsPage ===
+21. Создать allProductsReducer ([]), добавить в 
+rootReducer
+22. Создать loadAllProductAction, прописать 
+логику в allProductsReducer
+1.15.50
+23. Написать функцию getAllProducts, которая
+отправляет запрос по ссылке https://fakestoreapi.com/products
+и записывает полученные данные в состояние в 
+allProductsReducer
+24. Вызвать getAllProducts (dispatch) в App
+1.27
+25. Достать allProductsState на стр AllProductsPage и 
+передать allProductsState
+26. ProductsContainer -> AllProductsPage
+27. Через пропс products передать в ProductsContainer
+состояние allProductsState
+1.45
+
+=== SingleProductPage ===
+28. Создать singleProductReducer({ state: {},
+status: 'loading'}), добавить в rootReducer
+29. Создать loadSingleProductAction, прописать
+логику в singleProductReducer
+2.40
+
+30. При клике на карточку продукта перебрасывать на 
+/products/:product_id
+2.50
+
+https://vimeo.com/1033362981/d42067ab25
+31. Написать функцию getSingleProduct, 
+которая принимает в качестве аргумента айди 
+товара, отправляет запрос по ссылке 
+https://fakestoreapi.com/products/ID и записывает
+полученные данные в состояние в singleProductReducer
+
+32. Вызвать getSingleProduct на 
+SingleProductPage (useEffect). Передать айди
+товаров, используя useParams()
+36.00
+33. Если статус loading, то выводить
+сообщение <p>Product is loading...</p>. Если
+ready - то отрисовывать данные по продукту
+58.00
+
+https://vimeo.com/1035308120/eed09d55c1
+34. Каждому товару добавить кнопку Add to cart
+35. Каждому товару добавить counter. Изначальное 
+значение - 1. Минимальное значение - 1. При клике на 
+'-' уменьшать на 1, при клике на '+' увеличить на 1:
+    - Каждому продукту добавить свойство count с 
+  изначальным значением 1 
+// 39.
+    - Создать decrProductCountAction,
+    прописать логику в singleProductReducer. Вызвать при клике на -
+    - Создать decrProductCountAction,
+    прописать логику в singleProductReducer. Вызвать при клике на +
+// 59.
+
+https://vimeo.com/1033847610/eac1576b80
+
+=== FavoritePage ===
+34. Каждой карточке добавить сердечка в правый верхний угол 
+35. Создать favoriteReducer ([]), добавить в rootReducer
+36. Создать addToFavoriteAction, прописать логику
+46.00
+37. Вызвать addToFavoriteAction при клике на сердечко 
+38. На FavoritePage достать состояние 
+favoriteState из favoriteReducer
+39. ProductsContainer -> FavoritePage (передать 
+favoriteState в ProductsContainer, используя
+пропс products и/или categorySpan)
+1.50
+40. Если избранных товаров нет, то выводить 
+сообщение: 
+<p>No favorite products added... </p>
+Go shopping (/all_products)
+2.08
+41. Если товар есть в избранном, то 
+сердечка красить в красный. Если нет - 
+в серый
+
+=== CartPage ===
+42. Создать cartReducer([]), добавить в rootReducer
+43. Создать CartContainer и CardItem 
+44. CartContainer -> CartPage
+45. Создать в cartReducer addToCardAction, прописать
+логику в cartReducer
+46. Вызвать addToCardAction при клике на кнопку Add
+to cart (в двух местах - карточка товара и страница 
+с подробным описанием товара)
+
+https://vimeo.com/1035965008/2b19bade82
+
+A. Товар уже есть в корзине: 
+    - Товар добавлен при клике на карточку (+1)
+    - Товар добавлен при клике на странице 
+    SingleProductPage (+count)
+Б. Товар нет в корзине: 
+    - Товар добавлен при клике на карточку (count = 1)
+    - Товар добавлен при клике на странице 
+    SingleProductPage (count)
+40.0
+
+47. В CartContainer обратиться к состоянию из 
+cartReducer и на его основе отрисовать CardItem
+49. Создать deleteFromCartAction, прописать
+логику в cartReducer, вызвать
+deleteFromCartAction при клике на крестик
+1.48
+50. Реализовать incrCartAction 
+51. Реализовать decrCartAction (удаление товара из корзины 
+при count === 1)
+2.07
+52. Реализовать clearCartAction
+2.23
+53. Если в корзине есть товары - отображать товары
+и кнопку clear cart. Если пусто - сообщение и 
+кнопку go to shopping
+2.43
+54. Если товар уже есть в корзине, то сумочку
+на ProductCard отображать зеленой. Если нет,
+то серой
+55. Сделать иконку сумочки кликабельной - 
+если товар есть в корзине, удалить его.
+Если нет - добавлять 1 шт. в корзину.
+29.0
+56. В CartItem отображать стоимость товара с учетом количества
+единиц этого товара в корзине
+39.0
+57. На CartPage отображать общую сумму всех
+товаров в корзине(reduce)
+55.0
+1.09
